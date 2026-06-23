@@ -1,7 +1,6 @@
 "use client";
 
-// @ts-ignore
-import * as aesjs from "aes-js";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -32,6 +31,7 @@ import {
   parseEther,
 } from "viem";
 import { generateMnemonic, mnemonicToAccount, english } from "viem/accounts";
+// @ts-ignore
 import * as aesjs from "aes-js";
 
 const QRCodeSVG = dynamic(
