@@ -1,5 +1,7 @@
 "use client";
 
+// @ts-ignore
+import * as aesjs from "aes-js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import {
