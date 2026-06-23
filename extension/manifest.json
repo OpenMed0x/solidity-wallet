@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Solidity Wallet",
+  "version": "0.1.0",
+  "description": "A MetaMask-class EVM wallet prototype with local vault, origin permissions, and EIP-1193 provider injection.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Solidity Wallet"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inpage-provider.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"]
+}

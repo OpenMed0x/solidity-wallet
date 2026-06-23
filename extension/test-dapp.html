@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solidity Wallet Test dApp</title>
+    <style>
+      body {
+        background: #f7f9fb;
+        color: #020617;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 32px;
+      }
+
+      main {
+        margin: 0 auto;
+        max-width: 560px;
+      }
+
+      h1 {
+        font-size: 34px;
+        margin: 0 0 8px;
+      }
+
+      p {
+        color: #475569;
+        line-height: 1.6;
+      }
+
+      .panel {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        margin-top: 20px;
+        padding: 18px;
+      }
+
+      .actions {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      button {
+        background: #020617;
+        border: 0;
+        border-radius: 12px;
+        color: white;
+        cursor: pointer;
+        font-weight: 900;
+        padding: 12px;
+      }
+
+      pre {
+        background: #0f172a;
+        border-radius: 14px;
+        color: #d1fae5;
+        min-height: 160px;
+        overflow: auto;
+        padding: 16px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Test dApp</h1>
+      <p>加载 Solidity Wallet 扩展后，用这个页面测试 EIP-1193 provider 注入、账户连接和网络读取。</p>
+
+      <section class="panel">
+        <div class="actions">
+          <button id="detect">检测钱包</button>
+          <button id="connect">连接钱包</button>
+          <button id="chain">读取网络</button>
+        </div>
+        <pre id="output">等待操作...</pre>
+      </section>
+    </main>
+
+    <script>
+      const output = document.getElementById("output");
+
+      function write(value) {
+        output.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+      }
+
+      async function request(method, params) {
+        if (!window.ethereum) throw new Error("window.ethereum is missing");
+        return window.ethereum.request({ method, params });
+      }
+
+      document.getElementById("detect").addEventListener("click", () => {
+        write({
+          hasEthereum: Boolean(window.ethereum),
+          isSolidityWallet: Boolean(window.ethereum?.isSolidityWallet),
+        });
+      });
+
+      document.getElementById("connect").addEventListener("click", async () => {
+        try {
+          write(await request("eth_requestAccounts"));
+        } catch (error) {
+          write({ error: error.message, code: error.code });
+        }
+      });
+
+      document.getElementById("chain").addEventListener("click", async () => {
+        try {
+          write({
+            chainId: await request("eth_chainId"),
+            netVersion: await request("net_version"),
+            accounts: await request("eth_accounts"),
+          });
+        } catch (error) {
+          write({ error: error.message, code: error.code });
+        }
+      });
+    </script>
+  </body>
+</html>

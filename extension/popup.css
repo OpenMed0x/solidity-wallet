@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f7f9fb;
+  color: #020617;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  min-width: 360px;
+}
+
+main {
+  padding: 16px;
+}
+
+header,
+.brand,
+.status-row,
+.site-row,
+.actions {
+  align-items: center;
+  display: flex;
+}
+
+header,
+.status-row,
+.site-row {
+  justify-content: space-between;
+}
+
+.brand,
+.actions {
+  gap: 10px;
+}
+
+header {
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 18px;
+  line-height: 1;
+  margin: 0;
+}
+
+p {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  margin: 5px 0 0;
+  text-transform: uppercase;
+}
+
+.mark {
+  background: #020617;
+  border-radius: 12px;
+  height: 42px;
+  position: relative;
+  width: 42px;
+}
+
+.mark::after {
+  border: 2px solid #67e8f9;
+  border-radius: 6px;
+  content: "";
+  height: 16px;
+  left: 13px;
+  position: absolute;
+  top: 13px;
+  transform: rotate(45deg);
+  width: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  margin-top: 12px;
+  padding: 14px;
+}
+
+.hero-card {
+  box-shadow: 0 12px 30px rgb(15 23 42 / 0.08);
+}
+
+.split {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+label span,
+.section-title {
+  color: #64748b;
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+select {
+  appearance: none;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  outline: none;
+  padding: 10px;
+  width: 100%;
+}
+
+.address {
+  background: #f1f5f9;
+  border-radius: 14px;
+  color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  margin-top: 12px;
+  overflow: hidden;
+  padding: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button {
+  background: #020617;
+  border: 0;
+  border-radius: 12px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 9px 12px;
+}
+
+.icon-button,
+button.secondary {
+  background: #eef2f7;
+  color: #334155;
+}
+
+.status-row {
+  margin-top: 12px;
+}
+
+.pill {
+  background: #ecfdf5;
+  border-radius: 999px;
+  color: #047857;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 6px 9px;
+  text-transform: uppercase;
+}
+
+.pill.danger {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.subtle {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.empty {
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stack {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.site-row {
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  gap: 10px;
+  padding: 10px;
+}
+
+.site-row strong {
+  display: block;
+  font-size: 12px;
+  max-width: 178px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-row span {
+  color: #64748b;
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 3px;
+}

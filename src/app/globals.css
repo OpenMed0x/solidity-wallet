@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9fb;
+  --foreground: #020617;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.wallet-action {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.68rem;
+  font-weight: 900;
+  gap: 0.5rem;
+  justify-content: center;
+  letter-spacing: 0.08em;
+  min-height: 5.75rem;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.wallet-action svg {
+  height: 1.35rem;
+  width: 1.35rem;
+}
+
+.wallet-action:hover {
+  border-color: #67e8f9;
+  color: #0f172a;
+}
+
+.wallet-action:active {
+  transform: scale(0.98);
+}
+
+.wallet-action-primary {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}

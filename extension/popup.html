@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solidity Wallet</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <h1>Solidity Wallet</h1>
+            <p>EVM Extension</p>
+          </div>
+        </div>
+        <button class="icon-button" id="lockButton" title="锁定钱包">锁定</button>
+      </header>
+
+      <section class="card hero-card">
+        <div class="split">
+          <label>
+            <span>账户</span>
+            <select id="accountSelect"></select>
+          </label>
+          <label>
+            <span>网络</span>
+            <select id="chainSelect"></select>
+          </label>
+        </div>
+        <div class="address" id="address">0x0000...0000</div>
+        <div class="status-row">
+          <span id="lockState" class="pill">Locked</span>
+          <span id="permissionCount" class="subtle">0 connected</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">待授权站点</div>
+        <div id="approvalList" class="empty">暂无待授权站点</div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">已连接站点</div>
+        <div id="connectedList" class="empty">暂无已连接站点</div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
